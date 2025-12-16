@@ -1,0 +1,20 @@
+Number of frequent itemsets: 955
+Average support: 0.0157
+Max support: 0.2090
+Min support: 0.0149
+
+Number of rules generated: 2986
+Average confidence: 0.9883
+Max confidence: 1.0000
+Min confidence: 0.5000
+Average lift: 58.3614
+Max lift: 67.0000
+Min lift: 4.7857
+
+Antecedent coverage: 45.6119
+Consequent coverage: 89.9104
+
+Mean rule match score (numeric): 1.2353
+Std of rule match score: 3.5897
+MAE of rule match score: 1.2353
+MSE of rule match score: 14.4118

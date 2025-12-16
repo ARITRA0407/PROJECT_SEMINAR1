@@ -1,0 +1,544 @@
+/* header.css */
+
+/*
+|--------------------------------------------------------------------------
+| 1. Main Header Styling (main-header)
+|--------------------------------------------------------------------------
+| Styles the main header element for a fixed, modern, and prominent look.
+*/
+.main-header {
+  /* Use 'display: flex' to align items (logo, nav, buttons) horizontally */
+  display: flex;
+  /* Space out the main elements: logo on left, nav in center, buttons on right */
+  justify-content: space-between;
+  /* Vertically center the items within the header */
+  align-items: center;
+  /* Add padding to the top and bottom (vertical) and left/right (horizontal) */
+  padding: 1rem 3rem;
+  /* Set a white background for a clean, professional appearance */
+  background-color: #ffffff;
+  /* Add a subtle box-shadow for a 'floating' or 'lifted' effect */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  /* Use 'position: sticky' to keep the header at the top when scrolling */
+  position: sticky;
+  /* Stick it to the top edge of the viewport */
+  top: 0;
+  /* Ensure the header is always on top of other content */
+  z-index: 1000;
+  /* Use the 'Inter' font defined in the HTML */
+  font-family: 'Inter', sans-serif;
+  /* Explicitly set a minimum height to ensure consistent header height */
+  min-height: 70px; /* Adjust as needed */
+}
+
+/*
+|--------------------------------------------------------------------------
+| 2. Logo and Branding Styling (logo-container)
+|--------------------------------------------------------------------------
+| Styles the logo and website name section.
+*/
+.logo-container {
+  /* Use 'display: flex' to place the logo image and name side-by-side */
+  display: flex;
+  /* Vertically center the image and text */
+  align-items: center;
+}
+
+.logo-img {
+  /* Set a fixed size for the logo image */
+  height: 40px;
+  /* Add a small gap to the right of the logo image */
+  margin-right: 0.75rem;
+}
+
+.website-name {
+  /* Set a large, bold font size for the brand name */
+  font-size: 1.5rem;
+  /* Use a dark color for high contrast and professionalism */
+  color: #1f2937;
+  /* Set the font weight to bold */
+  font-weight: 700;
+  /* Remove the default underline from the anchor tag */
+  text-decoration: none;
+  /* Add a slight transition for smooth color change on hover */
+  transition: color 0.2s ease;
+}
+
+.website-name:hover {
+  /* Change color on hover for visual feedback (e.g., a primary brand color) */
+  color: #3b82f6; /* Tailwind's blue-500 equivalent */
+}
+
+/*
+|--------------------------------------------------------------------------
+| 3. Main Navigation Styling (main-nav, nav-item)
+|--------------------------------------------------------------------------
+| Styles the main navigation links.
+*/
+.main-nav {
+  /* Use 'display: flex' to align all nav items horizontally */
+  display: flex;
+  /* Add a gap between navigation items */
+  gap: 2.5rem;
+}
+
+.nav-item {
+  /* Set position to relative for positioning the dropdown menu correctly */
+  position: relative;
+}
+
+.nav-link {
+  /* Set text color to a professional dark gray */
+  color: #4b5563; /* Tailwind's gray-600 equivalent */
+  /* Remove default link underline (though it's a span, good practice) */
+  text-decoration: none;
+  /* Set font weight for better readability */
+  font-weight: 500;
+  /* Add padding for a larger click/hover area */
+  padding: 0.5rem 0;
+  /* Make the cursor a pointer to indicate interactivity */
+  cursor: pointer;
+  /* Add a smooth transition for hover effects */
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  /* Change the link color on hover (primary brand color) */
+  color: #3b82f6; /* Tailwind's blue-500 equivalent */
+}
+
+/* Style for the dropdown toggle (e.g., to indicate it's a dropdown) */
+.dropdown-toggle::after {
+  /* Add a small down arrow icon next to the text */
+  content: ' \25BE'; /* Unicode for a small black down-pointing triangle */
+  /* Add a small space after the text */
+  margin-left: 0.25rem;
+  /* Make the arrow slightly smaller */
+  font-size: 0.75rem;
+}
+
+/*
+|--------------------------------------------------------------------------
+| 4. Dropdown Menu Styling (dropdown-menu)
+|--------------------------------------------------------------------------
+| Styles the container and items for the dropdowns.
+*/
+.dropdown-menu {
+  /* Initially hide the dropdown menu */
+  display: none;
+  /* Position the menu absolutely relative to its parent 'nav-item' */
+  position: absolute;
+  /* Place the menu slightly below the nav item */
+  top: 100%;
+  /* Align the menu to the left of the nav item */
+  left: 0;
+  /* Set a white background for the menu content */
+  background-color: #ffffff;
+  /* Add padding around the menu items */
+  padding: 0.5rem 0;
+  /* Set minimum width for the menu */
+  min-width: 180px;
+  /* Add a stronger shadow for a distinct 'lifted' look */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  /* Round the corners of the menu box */
+  border-radius: 0.5rem;
+  /* Ensure the menu appears on top of other content */
+  z-index: 10;
+  /* Use 'flex-direction: column' to stack links vertically */
+  flex-direction: column;
+  /* Add a smooth transition for visibility change */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  /* Prevent interaction while hidden */
+  pointer-events: none;
+}
+
+/* State: Show the dropdown menu when the parent 'nav-item' is hovered */
+.nav-item:hover .dropdown-menu {
+  /* Make the menu visible */
+  display: flex; /* Use flex to ensure vertical stacking */
+  /* Change opacity to 1 for full visibility */
+  opacity: 1;
+  /* Move the menu to its final position */
+  transform: translateY(0);
+  /* Allow interaction */
+  pointer-events: auto;
+}
+
+.dropdown-item {
+  /* Set text color to a slightly lighter gray */
+  color: #374151; /* Tailwind's gray-700 equivalent */
+  /* Remove link underline */
+  text-decoration: none;
+  /* Add horizontal padding to menu items */
+  padding: 0.75rem 1rem;
+  /* Set font size for menu items */
+  font-size: 0.95rem;
+  /* Add a smooth transition for hover effects */
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  /* Change background color on hover for visual feedback */
+  background-color: #f3f4f6; /* Tailwind's gray-100 equivalent */
+  /* Change text color to the primary brand color on hover */
+  color: #3b82f6; /* Tailwind's blue-500 equivalent */
+}
+
+/*
+|--------------------------------------------------------------------------
+| 5. Authentication Buttons Styling (auth-buttons)
+|--------------------------------------------------------------------------
+| Styles the login, signup, and welcome message elements.
+*/
+.auth-buttons {
+  /* Use 'display: flex' to align buttons horizontally */
+  display: flex;
+  /* Vertically center the buttons */
+  align-items: center;
+  /* Add a gap between the buttons/text */
+  gap: 1rem;
+}
+
+.auth-btn {
+  /* Remove default button appearance */
+  border: none;
+  /* Set padding for a comfortable button size */
+  padding: 0.6rem 1.2rem;
+  /* Round the corners of the buttons */
+  border-radius: 0.375rem; /* Equivalent to Tailwind's rounded-md */
+  /* Set font size and weight */
+  font-size: 1rem;
+  /* Set font weight */
+  font-weight: 600;
+  /* Make the cursor a pointer */
+  cursor: pointer;
+  /* Add a smooth transition for hover effects */
+  transition: all 0.3s ease;
+  /* Ensure text doesn't wrap inside the button */
+  white-space: nowrap;
+}
+
+.login-btn {
+  /* Make the login button slightly less prominent (outlined style) */
+  background-color: transparent;
+  /* Set border color to the primary brand color */
+  border: 2px solid #3b82f6;
+  /* Set text color to the primary brand color */
+  color: #3b82f6;
+}
+
+.login-btn:hover {
+  /* On hover, fill the button with the primary color */
+  background-color: #3b82f6;
+  /* Change text color to white */
+  color: #ffffff;
+}
+
+.signup-btn {
+  /* Make the signup button prominent (filled style) */
+  background-color: #3b82f6; /* Primary brand color (blue-500) */
+  /* Set text color to white */
+  color: #ffffff;
+  /* Ensure no border for a cleaner look */
+  border: 2px solid #3b82f6;
+}
+
+.signup-btn:hover {
+  /* Darken the button slightly on hover for feedback */
+  background-color: #2563eb; /* Tailwind's blue-600 equivalent */
+  /* Darken the border color as well */
+  border-color: #2563eb;
+}
+
+.welcome-text {
+  /* Style for the welcome message when logged in */
+  color: #374151; /* Dark gray text */
+  /* Set font weight */
+  font-weight: 500;
+  /* Add a little horizontal padding */
+  padding: 0.5rem 1rem;
+}
+
+.logout-btn {
+  /* Style for the logout button (less prominent than signup) */
+  background-color: #f3f4f6; /* Light gray background */
+  /* Dark gray text */
+  color: #4b5563;
+  /* Remove border */
+  border: 2px solid #f3f4f6;
+}
+
+.logout-btn:hover {
+  /* Make it slightly darker on hover */
+  background-color: #e5e7eb; /* Tailwind's gray-200 equivalent */
+}
+
+/*
+|--------------------------------------------------------------------------
+| 6. Main Content / Hero Image Styling (main-content)
+|--------------------------------------------------------------------------
+| Styles the container for the large hero image (body.png).
+*/
+.main-content {
+  /* Remove padding from the container */
+  padding: 0;
+  /* Ensure the container takes full width */
+  width: 100%;
+  /* Optional: Remove any default margin/padding from the body to ensure image starts right after header */
+  margin: 0;
+}
+
+.main-content img {
+  /* Ensure the image takes up 100% of the container's width */
+  width: 100%;
+  /* Adjust the image height to cover the container while maintaining aspect ratio (optional, but good for hero images) */
+  object-fit: cover;
+  /* Set a minimum height to ensure it's visible even if the image is small, or to control its visual impact */
+  min-height: 300px; /* Example: A minimum height to ensure it's a prominent hero */
+  /* Ensure the image is displayed as a block element to prevent extra space below it */
+  display: block;
+}
+
+/*
+|--------------------------------------------------------------------------
+| 7. Authentication Modal Styling (modal)
+|--------------------------------------------------------------------------
+| Styles the popup window for login/signup, ensuring it is centered.
+*/
+.modal{
+  /* Initially hide the modal so it doesn't flash on load */
+  display:none; 
+  /* Fixes the modal to the viewport */
+  position:fixed;
+  /* Ensures the modal is on top of all other content */
+  z-index:2000;
+  /* Starts from the top left corner */
+  left:0;
+  top:0;
+  /* Takes up the entire viewport */
+  width:100%;
+  height:100%;
+  /* Semi-transparent black overlay */
+  background-color:rgba(0,0,0,0.6);
+  /* Uses Flexbox to enable centering */
+  /* NOTE: This is activated by JS, which sets display: flex on button click */
+  /* Vertically centers the content */
+  align-items:center;
+  /* Horizontally centers the content */
+  justify-content:center;
+}
+
+.modal-content {
+  /* Set a white background for the modal box */
+  background-color: #ffffff;
+  /* Set a fixed width for the modal */
+  width: 90%;
+  /* Sets the maximum width for desktop view */
+  max-width: 400px;
+  /* Add padding inside the box */
+  padding: 2rem;
+  /* Round the corners */
+  border-radius: 0.75rem;
+  /* Add a shadow for a professional 3D effect */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  /* Set position to relative for the close button */
+  position: relative;
+  /* Center the text/elements inside the modal */
+  text-align: center;
+}
+
+.close-btn {
+  /* Position the close button in the top right corner */
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  /* Set font size */
+  font-size: 24px;
+  /* Dark text color */
+  color: #9ca3af; /* Tailwind's gray-400 equivalent */
+  /* Make the cursor a pointer */
+  cursor: pointer;
+  /* Add a smooth transition for hover effects */
+  transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+  /* Make the close button darker on hover */
+  color: #1f2937;
+}
+
+.modal-content h2 {
+  /* Style for the modal title */
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  /* Add space below the title */
+  margin-bottom: 1.5rem;
+}
+
+.google-auth-btn {
+  /* Style for the 'Continue with Google' button */
+  display: flex;
+  /* Center the icon and text horizontally */
+  align-items: center;
+  /* Center the icon and text horizontally */
+  justify-content: center;
+  /* Full width of the modal content */
+  width: 100%;
+  /* Add padding for size */
+  padding: 0.75rem 1.5rem;
+  /* Set background color to white */
+  background-color: #ffffff;
+  /* Add a light gray border */
+  border: 1px solid #d1d5db; /* Tailwind's gray-300 equivalent */
+  /* Round the corners */
+  border-radius: 0.375rem;
+  /* Dark text color */
+  color: #1f2937;
+  /* Set font weight */
+  font-weight: 500;
+  /* Make the cursor a pointer */
+  cursor: pointer;
+  /* Add a subtle shadow */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  /* Add a smooth transition for hover effects */
+  transition: all 0.3s ease;
+  /* Add space below the button */
+  margin-bottom: 1rem;
+}
+
+.google-auth-btn:hover {
+  /* Darken the background slightly on hover */
+  background-color: #f9fafb; /* Tailwind's gray-50 equivalent */
+}
+
+.google-icon {
+  /* Set size for the Google icon */
+  width: 20px;
+  height: 20px;
+  /* Add space to the right of the icon */
+  margin-right: 0.75rem;
+}
+
+.separator {
+  /* Style for the 'OR' separator text */
+  color: #9ca3af;
+  /* Set font size */
+  font-size: 0.875rem;
+  /* Add vertical margin */
+  margin: 1rem 0;
+  /* Use flex to center the text between lines */
+  display: flex;
+  /* Vertically centers the text within the line container */
+  align-items: center;
+  /* Ensures text is aligned centrally */
+  text-align: center;
+}
+
+.separator::before,
+.separator::after {
+  /* Create the lines on each side */
+  content: '';
+  /* Take up remaining space */
+  flex-grow: 1;
+  /* Set height for the line */
+  height: 1px;
+  /* Set line color */
+  background-color: #d1d5db;
+}
+
+.separator::before {
+  /* Add space between the line and the text on the left */
+  margin-right: 0.5rem;
+}
+
+.separator::after {
+  /* Add space between the line and the text on the right */
+  margin-left: 0.5rem;
+}
+
+#auth-form {
+  /* Use flexbox to organize form elements */
+  display: flex;
+  /* Stacks elements vertically */
+  flex-direction: column;
+  /* Add a gap between form elements */
+  gap: 0.75rem;
+}
+
+#auth-form input {
+  /* Style for input fields (username/email, password) */
+  padding: 0.75rem;
+  /* Add a light gray border */
+  border: 1px solid #d1d5db;
+  /* Round the corners */
+  border-radius: 0.375rem;
+  /* Set text color */
+  color: #1f2937;
+  /* Add a smooth transition for focus effect */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#auth-form input:focus {
+  /* Change border color on focus */
+  border-color: #3b82f6;
+  /* Add a subtle glow/shadow on focus */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); /* Light blue shadow */
+  /* Remove default outline */
+  outline: none;
+}
+
+.auth-submit-btn {
+  /* Style for the form submission button (Login/Sign Up) */
+  background-color: #3b82f6; /* Primary brand color */
+  /* White text color */
+  color: #ffffff;
+  /* Remove border */
+  border: none;
+  /* Add padding for size */
+  padding: 0.75rem;
+  /* Round the corners */
+  border-radius: 0.375rem;
+  /* Set font size and weight */
+  font-size: 1rem;
+  font-weight: 600;
+  /* Make the cursor a pointer */
+  cursor: pointer;
+  /* Add vertical margin */
+  margin-top: 0.5rem;
+  /* Add a smooth transition for hover effect */
+  transition: background-color 0.3s ease;
+}
+
+.auth-submit-btn:hover {
+  /* Darken the button slightly on hover */
+  background-color: #2563eb;
+}
+
+.toggle-auth {
+  /* Style for the 'New user? Sign Up' text */
+  font-size: 0.875rem;
+  color: #4b5563;
+  /* Add margin to the top */
+  margin-top: 1rem;
+}
+
+#toggle-to-signup {
+  /* Style for the clickable 'Sign Up'/'Login' text */
+  color: #3b82f6;
+  /* Set font weight to bold */
+  font-weight: 600;
+  /* Make the cursor a pointer */
+  cursor: pointer;
+  /* Add a smooth transition for hover effect */
+  transition: color 0.2s ease;
+}
+
+#toggle-to-signup:hover {
+  /* Darken the text slightly on hover */
+  color: #2563eb;
+  /* Add a slight underline on hover */
+  text-decoration: underline;
+}
